@@ -1,0 +1,2 @@
+Para funcionar o Hangfire, tive que criar o banco de dados manualmente chamado HangfireDB.
+Após isso, rodei o projeto e as tabelas ja forma incluidas.
