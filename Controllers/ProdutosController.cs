@@ -9,7 +9,7 @@ namespace ProjectHangFire.Controllers
         [Route("login")]
         public string Login()
         {
-            //Fire-andForget - Job é executado somente uma vez
+            //Fire-andForget - Job é executado na hora da chamada e somente executa uma vez (Aba Tarefas Concluidas).
             var jobId = BackgroundJob.Enqueue(() => Console.WriteLine("Bem vindo a loja virtual!"));
             return $"Job ID: {jobId}. Email de boas vindas enviado ao cliente!";
         }
@@ -18,7 +18,8 @@ namespace ProjectHangFire.Controllers
         [Route("produtoCheckout")]
         public string CheckoutProduto()
         {
-            //Delayed - Job também executado somente um vez, mas NÂO imediatament após algum tempo
+            //Delayed - Job não é executado imediatamente, após 20 segundos e também executado somente um vez.
+            //(Aba Enfileiradas depois aba Concluidas).
             var jobId = BackgroundJob.Schedule(() => Console.WriteLine("Seu produto foi incluido no checkout!"),
                 TimeSpan.FromSeconds(20));
             return $"Jod ID: {jobId}. Produto add ao seu checkout com sucesso!";
@@ -28,7 +29,7 @@ namespace ProjectHangFire.Controllers
         [Route("produtoPagamento")]
         public string ProdutoPagamento()
         {
-            //Fire-and-Forget - Job é executado somente uma vez
+            //Fire-and-Forget - Job é executado somente uma vez, fica na fila de
             var parentJobId = BackgroundJob.Enqueue(() => Console.WriteLine("Seu pgto foi realizado com sucesso!"));
 
             //Continuations - Job é executado quando o job pai é executado
