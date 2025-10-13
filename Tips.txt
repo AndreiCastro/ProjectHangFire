@@ -1,2 +1,28 @@
-Para funcionar o Hangfire, tive que criar o banco de dados manualmente chamado HangfireDB.
-Após isso, rodei o projeto e as tabelas ja forma incluidas.
+- Para funcionar o Hangfire, tive que criar o banco de dados manualmente chamado HangfireDB.
+- Após isso, rodei o projeto e as tabelas ja forma incluidas.
+========================================================================================================================
+
+- Hangfire funciona igual um agendador de tarefas do windows, executando serviços em segundo plano.
+- Para ver seu dashbord localhost:Port/hangfire
+
+========================================================================================================================
+Tenho o descritivo de alguns jobs na Controller Produtos.
+
+
+Abas:
+  - Tarefas:             Exibe todas as tarefas enfileiradas, processando, concluídas, com falha ou deletadas.
+                         - Todos jobs gerados são exibidos no meu lateral:  Enfileiradas, Agendadas, Processando, Concluídas, Em flaha, Removidas e Em espera.
+                         - Quem determinar qual tipo de job ira executar é no projeto.
+
+  - Reagendaemnto:       Exibe as tarefas que falharam e foram reagendadas automaticamente pelo Hangfire (ou manualmente). Essas tarefas geralmente 
+                         aparecem aqui quando o job dá erro, mas o Hangfire tenta novamente após um tempo.
+
+  - Tarefas Recorrentes: Lista as tarefas agendadas para execução periódica, como um cron job.
+
+  - Servidores:          Exibe quais servidores estão executando o Hangfire — ou seja, quais instâncias do seu aplicativo estão processando os jobs.
+                           - Nome: identificação do servidor (máquina + porta)
+                           - Serviços de execução: número máximo de threads (workers) que o servidor pode usar em paralelo
+                           - Filas: filas que esse servidor está escutando (ex: “default”)
+                           - Iniciadas: quando o servidor começou a rodar
+                           - Sinal: tempo desde o último heartbeat (verifica se o servidor ainda está ativo)
+
